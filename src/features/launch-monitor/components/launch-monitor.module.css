@@ -17,7 +17,8 @@
 .results { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
 .results dt { font-size: 15px; opacity: .9; }
 .results dd { margin: 0; }
-.results > div:first-child { grid-column: 1 / -1; }
+.results > div:first-child, .results > .wide { grid-column: 1 / -1; }
+.wide .figure { font-size: 44px; }
 .figure { font: 800 64px/1 var(--font-figure), var(--font-body), sans-serif; font-variant-numeric: tabular-nums; }
 .figure small { font-size: .38em; margin-left: 6px; font-weight: 700; }
 .results > div:first-child .figure { font-size: clamp(84px, 10vw, 120px); }

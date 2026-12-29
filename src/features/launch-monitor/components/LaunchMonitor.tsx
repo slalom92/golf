@@ -147,9 +147,9 @@ export default function LaunchMonitor() {
 
   return (
     <>
-      <section className={`band ${styles.top}`} aria-label="샷 측정">
+      <section className={`band ${styles.top}`} aria-label="영상 분석">
         <div className={styles.head}>
-          <h1>샷 측정</h1>
+          <h1>영상 분석</h1>
           <label className={styles.file}>
             슬로모션 영상 열기
             <input id="video-file" type="file" accept="video/*" disabled={loading} onChange={openFile} />

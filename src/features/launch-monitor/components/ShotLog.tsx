@@ -1,5 +1,5 @@
 import { CLUBS, clubById } from "../lib/clubs";
-import { distanceUnit, speedUnit, toDistance, toSpeed, type UnitSystem } from "../lib/units";
+import { distanceUnit, formatDirection, speedUnit, toDistance, toSpeed, type UnitSystem } from "../lib/units";
 import type { Shot } from "../types";
 import styles from "./launch-monitor.module.css";
 
@@ -40,7 +40,7 @@ export function ShotLog({ shots, units, onRemove }: { shots: Shot[]; units: Unit
         ))}
         {shots.map((s) => (
           <tr key={s.id}>
-            <td>{clubById(s.club).label}<br /><span className="dim">{when(s.createdAt)}</span></td>
+            <td>{clubById(s.club).label}<br /><span className="dim">{when(s.createdAt)}{s.directionDeg !== undefined && `, ${formatDirection(s.directionDeg)}`}</span></td>
             {cells(s)}
             <td><button type="button" onClick={() => onRemove(s.id)}>삭제</button></td>
           </tr>

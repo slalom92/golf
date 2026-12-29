@@ -20,7 +20,8 @@ function isShot(v: unknown): v is Shot {
     typeof s.id === "string" &&
     typeof s.createdAt === "string" && !Number.isNaN(Date.parse(s.createdAt)) &&
     CLUBS.some((c) => c.id === s.club) &&
-    [s.ballSpeedMps, s.launchAngleDeg, s.carryM, s.assumedSpinRpm].every((n) => Number.isFinite(n))
+    [s.ballSpeedMps, s.launchAngleDeg, s.carryM, s.assumedSpinRpm].every((n) => Number.isFinite(n)) &&
+    (s.directionDeg === undefined || Number.isFinite(s.directionDeg))
   );
 }
 export const parseShots = (raw: unknown): Shot[] => (Array.isArray(raw) ? raw.filter(isShot) : []);

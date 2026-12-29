@@ -17,6 +17,8 @@ export type Shot = {
   ballSpeedMps: number;
   launchAngleDeg: number;
   carryM: number;
+  /** 목표선 기준 출발 방향. 오른쪽이 양수. 뒤 카메라가 있을 때만 잰다 */
+  directionDeg?: number;
   /** 측정값이 아니라 계산에 쓴 가정값 */
   assumedSpinRpm: number;
 };

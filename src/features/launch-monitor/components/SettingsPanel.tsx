@@ -1,7 +1,6 @@
 import type { Settings } from "../data/settings";
-import { CLUBS, clubById } from "../lib/clubs";
-import type { UnitSystem } from "../lib/units";
 import type { ReferenceKind } from "../types";
+import { ShotSettings } from "./ShotSettings";
 import styles from "./launch-monitor.module.css";
 
 /** "file"이면 파일에 기록된 시각을, 숫자면 그 fps로 찍힌 연속 프레임으로 본다 */
@@ -51,28 +50,7 @@ export function SettingsPanel({ settings: s, onChange, capture, onCaptureChange,
           value={stick ? s.stickLengthCm : "4.267"} onChange={(e) => onChange({ stickLengthCm: e.target.value })} />
         {isSample && <span className="dim">내 영상에 쓸 길이입니다. 예시 샷은 항상 100cm로 계산합니다.</span>}
       </label>
-      <label>
-        클럽
-        <select id="club" value={s.club} onChange={(e) => {
-          const club = clubById(e.target.value);
-          onChange({ club: club.id, spinRpm: String(club.spinRpm) });
-        }}>
-          {CLUBS.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
-        </select>
-      </label>
-      <label>
-        백스핀 가정값 (rpm)
-        <input id="spin" type="number" inputMode="numeric" min={0} max={15000} step={100}
-          value={s.spinRpm} onChange={(e) => onChange({ spinRpm: e.target.value })} />
-        <span className="dim">측정값이 아닙니다. 아는 값이 있으면 고치세요.</span>
-      </label>
-      <label>
-        단위
-        <select id="units" value={s.units} onChange={(e) => onChange({ units: e.target.value as UnitSystem })}>
-          <option value="metric">m/s, m</option>
-          <option value="imperial">mph, yd</option>
-        </select>
-      </label>
+      <ShotSettings settings={s} onChange={onChange} />
       <label className={styles.check}>
         <input id="level" type="checkbox" checked={s.levelByReference} disabled={!stick}
           onChange={(e) => onChange({ levelByReference: e.target.checked })} />
