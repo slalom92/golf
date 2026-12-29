@@ -5,7 +5,7 @@ import styles from "./launch-monitor.module.css";
 
 /** "file"이면 파일에 기록된 시각을, 숫자면 그 fps로 찍힌 연속 프레임으로 본다 */
 export type CaptureRate = "file" | 120 | 240 | 480 | 960;
-const RATES = [120, 240, 480, 960] as const;
+export const RATES = [120, 240, 480, 960] as const;
 
 type Props = {
   settings: Settings;

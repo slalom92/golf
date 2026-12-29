@@ -14,6 +14,13 @@
 .controls { display: flex; flex-wrap: wrap; gap: 8px; }
 .controls button { flex: 1 1 auto; padding-inline: 10px; }
 
+.replay { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.replay button { flex: 1 1 auto; }
+.rates { border: 0; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.rates legend { font-size: 14px; padding: 0 0 6px; }
+.rates button { flex: 1 1 64px; padding-inline: 6px; }
+.rates button[aria-pressed="true"] { background: #fff; color: #0d4f35; font-weight: 700; }
+
 .results { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
 .results dt { font-size: 15px; opacity: .9; }
 .results dd { margin: 0; }

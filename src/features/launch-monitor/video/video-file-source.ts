@@ -1,6 +1,6 @@
 import { estimateFps, median } from "./frame-rate";
 import type { FrameSource } from "./frame-source";
-import { readMp4FrameTimes } from "./mp4-times";
+import { readMp4CaptureFps, readMp4FrameTimes } from "./mp4-times";
 
 export class VideoOpenError extends Error {
   constructor(readonly reason: "unsupported" | "unreadable") {
@@ -85,7 +85,8 @@ export async function openVideoFile(file: File): Promise<FrameSource> {
       const count = Math.max(2, Math.floor((await durationOf(video)) * fps));
       times = Array.from({ length: count }, (_, i) => i / fps);
     }
-    return new VideoFileSource(video, times, dispose);
+    const captureFps = await readMp4CaptureFps(file).catch(() => null);
+    return new VideoFileSource(video, times, captureFps, dispose);
   } catch (error) {
     dispose();
     throw error;
@@ -102,6 +103,7 @@ class VideoFileSource implements FrameSource {
   constructor(
     private readonly video: HTMLVideoElement,
     readonly times: readonly number[],
+    readonly captureFps: number | null,
     readonly dispose: () => void,
   ) {
     this.width = video.videoWidth;

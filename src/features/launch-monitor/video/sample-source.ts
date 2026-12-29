@@ -17,6 +17,7 @@ function ballAt(frame: number): Point {
 
 export const SAMPLE_REFERENCE_M = 1;
 export const SAMPLE_START_FRAME = 17;
+export const SAMPLE_IMPACT_FRAME = IMPACT + 1;
 export const SAMPLE_REFERENCE: Point[] = [{ x: 200, y: 646 }, { x: 200 + PX_PER_M, y: 646 }];
 export const SAMPLE_BALLS: BallMark[] = [13, 15, 17, 19].map((frame) => {
   const p = ballAt(frame);

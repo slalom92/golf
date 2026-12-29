@@ -31,6 +31,49 @@ async function readMoov(file: Blob): Promise<DataView | null> {
   return null;
 }
 
+/**
+ * 안드로이드 카메라가 moov/meta에 적어 두는 촬영 속도(com.android.capture.fps)를 읽는다. 없으면 null.
+ * keys에서 몇 번째 항목인지 찾고 ilst에서 같은 번호의 값을 읽는다.
+ */
+export async function readMp4CaptureFps(file: Blob): Promise<number | null> {
+  const d = await readMoov(file);
+  if (!d) return null;
+  const text = (at: number, length: number) => {
+    let s = "";
+    for (let i = 0; i < length; i++) s += String.fromCharCode(d.getUint8(at + i));
+    return s;
+  };
+  const boxes = (start: number, end: number) => {
+    const out: { type: string; index: number; start: number; end: number }[] = [];
+    for (let p = start; p + 8 <= end;) {
+      const size = d.getUint32(p);
+      if (size < 8 || p + size > end) break;
+      out.push({ type: text(p + 4, 4), index: d.getUint32(p + 4), start: p + 8, end: p + size });
+      p += size;
+    }
+    return out;
+  };
+  const meta = boxes(0, d.byteLength).find((b) => b.type === "meta");
+  if (!meta) return null;
+  // QuickTime 방식은 바로 하위 상자가, ISO 방식은 버전 4바이트가 먼저 온다
+  const inside = [0, 4].map((skip) => boxes(meta.start + skip, meta.end)).find((l) => l.some((b) => b.type === "keys"));
+  const keys = inside?.find((b) => b.type === "keys");
+  const ilst = inside?.find((b) => b.type === "ilst");
+  if (!keys || !ilst) return null;
+  let index = 0;
+  for (let i = 1, n = d.getUint32(keys.start + 4), p = keys.start + 8; i <= n && p + 8 <= keys.end; i++) {
+    const size = d.getUint32(p);
+    if (size < 8 || p + size > keys.end) break;
+    if (text(p + 8, size - 8) === "com.android.capture.fps") index = i;
+    p += size;
+  }
+  const item = index && boxes(ilst.start, ilst.end).find((b) => b.index === index);
+  const value = item && boxes(item.start, item.end).find((b) => b.type === "data");
+  if (!value || value.end - value.start < 12 || d.getUint32(value.start) !== 23 /* float32 */) return null;
+  const fps = d.getFloat32(value.start + 8);
+  return fps > 0 && fps < 10000 ? fps : null;
+}
+
 export async function readMp4FrameTimes(file: Blob): Promise<number[] | null> {
   const d = await readMoov(file);
   if (!d) return null;
